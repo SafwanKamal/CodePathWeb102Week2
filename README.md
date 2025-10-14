@@ -46,7 +46,7 @@ The following **additional** features are implemented:
 
 Here's a walkthrough of implemented required features:
 
-<img src='https://github.com/user-attachments/assets/e4f781bf-64b8-4c48-afc0-17a11bb89397' width='' alt='Video Walkthrough' />
+<img src='https://github.com/user-attachments/assets/2aecec2c-eb9a-4679-8fa6-5747388ba0cb' width='' alt='Video Walkthrough' />
 
 <!-- Replace this with whatever GIF tool you used! -->
 GIF created with ...  
