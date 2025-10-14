@@ -53,6 +53,10 @@
   border-width: 2px;
 }
 
+.buttonType1.gray {
+  background-color: rgba(70, 56, 79, 0.7);
+}
+
 .guess{
     width: 500px;
     border-radius: 4%;

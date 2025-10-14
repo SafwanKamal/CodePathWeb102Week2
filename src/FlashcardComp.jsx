@@ -45,7 +45,11 @@ function FlashcardComp() {
 
 
     function nextFlashCard(){
-        var current = (currFlashcard + 1) % numFlashcard;
+        var current = currFlashcard + 1;
+
+        if(current === numFlashcard){
+            current = numFlashcard - 1;
+        }
         // while(current === currFlashcard){
         //     current = Math.floor(Math.random() * numFlashcard) + 1;
         // }
@@ -60,9 +64,8 @@ function FlashcardComp() {
         var current = (currFlashcard - 1);
         
         if (current < 0){
-            current = 20;
+            current = 0;
         }
-        current = current % numFlashcard;
 
         setFlashcardCurr(current);
         setQOrA(true);
@@ -126,8 +129,8 @@ function FlashcardComp() {
         </form>
         
         <div className="row">
-            <button className="buttonType1" id="previous" onClick={prevFlashCard}>Previous</button>
-            <button className="buttonType1" id="next" onClick={nextFlashCard}>Next</button>
+            <button className={`buttonType1 ${(currFlashcard === 0) ? "gray" : ""}`} id="previous" onClick={prevFlashCard}>Previous</button>
+            <button className={`buttonType1 ${(currFlashcard === numFlashcard - 1) ? "gray" : ""}`} id="next" onClick={nextFlashCard}>Next</button>
         </div>
 
         <div className="row">
