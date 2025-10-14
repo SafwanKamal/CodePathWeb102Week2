@@ -27,17 +27,47 @@ const flashcards = [
 ];
 
 function FlashcardComp() {
-    const [numFlashcard, setFlashcardCount] = useState(20);
+    const [numFlashcard, setFlashcardCount] = useState(21);
     const [currFlashcard, setFlashcardCurr] = useState(0);
     const [qOrA, setQOrA] = useState(true);
 
-    function newFlashCard(){
-        var current = currFlashcard;
-        while(current === currFlashcard){
-            current = Math.floor(Math.random() * numFlashcard) + 1;
+    function shuffle() {
+        const arr = flashcards;
+        for (let i = arr.length - 1; i > 1; i--) {
+            const j = Math.floor(Math.random() * (i + 1) + 1); // random index 1 ≤ j ≤ i, as at 0, we have start
+            [arr[i], arr[j]] = [arr[j], arr[i]];
         }
+        setFlashcardCurr(0);
+        setQOrA(true);
+        setGreen(false);
+        setRed(false);
+    }
+
+
+    function nextFlashCard(){
+        var current = (currFlashcard + 1) % numFlashcard;
+        // while(current === currFlashcard){
+        //     current = Math.floor(Math.random() * numFlashcard) + 1;
+        // }
+
         setFlashcardCurr(current);
         setQOrA(true);
+        setGreen(false);
+        setRed(false);
+    }
+
+    function prevFlashCard(){
+        var current = (currFlashcard - 1);
+        
+        if (current < 0){
+            current = 20;
+        }
+        current = current % numFlashcard;
+
+        setFlashcardCurr(current);
+        setQOrA(true);
+        setGreen(false);
+        setRed(false);
     }
 
     function flip(){
@@ -51,15 +81,59 @@ function FlashcardComp() {
     }
     //var text = flashcards[currFlashcard].question;
 
+    function handleSubmit(e) {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        const guess = fd.get("guess");    
+
+        if(qOrA === false){
+            setRed(true);
+            setGreen(false);
+        }else{
+            if(guess === flashcards[currFlashcard].answer){
+                setGreen(true);
+                setRed(false);
+            }else{
+                setRed(true);
+                setGreen(false);
+            }
+        }
+
+        e.currentTarget.reset();            // clear all fields
+    }
+
+    const [red, setRed] = useState(false);
+    const [green, setGreen] = useState(false);
+
+
     return (
     <div className="flashcardComp">
         <h2>Indie Game Lore!!!</h2>
         <p>🎮 Flip, guess, and uncover the secrets of indie worlds — one flashcard at a time!</p>
-        <p>Number of flashcards: {numFlashcard}</p>
+        <p>Number of flashcards: {numFlashcard - 1}</p>
         <button className="flashcard" onClick={flip}>
             <p>{text}</p>
         </button>
-        <button id="next" onClick={newFlashCard}>Next</button>
+
+        <form onSubmit={handleSubmit}>
+            <div className="row">
+                <input className={`guess ${red ? "red" : ""} ${green ? "green" : ""}`} name="guess" placeholder="Type here" type="text"/>
+            </div>
+
+            <div className="row">
+                <button className="buttonType1" type="submit">Submit Guess</button>
+            </div>
+        </form>
+        
+        <div className="row">
+            <button className="buttonType1" id="previous" onClick={prevFlashCard}>Previous</button>
+            <button className="buttonType1" id="next" onClick={nextFlashCard}>Next</button>
+        </div>
+
+        <div className="row">
+            <button className="buttonType1" id="Shuffle" onClick={shuffle}>Shuffle Questions</button>
+        </div>
+
     </div>
     );
 }
